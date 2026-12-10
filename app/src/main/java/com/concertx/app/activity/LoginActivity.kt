@@ -1,5 +1,6 @@
 package com.concertx.app.activity
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
@@ -27,6 +28,10 @@ class LoginActivity : AppCompatActivity() {
 
         loginBTN.setOnClickListener {
             handleLogin()
+        }
+
+        registerTV.setOnClickListener {
+            startActivity(Intent(this, RegisterActivity::class.java))
         }
     }
 

@@ -139,4 +139,18 @@ class DatabaseHelper(context: Context) :
         }
         return null
     }
+
+    fun isUsernameExists(username: String): Boolean {
+        val cursor = readableDatabase.query(
+            TABLE_USERS,
+            arrayOf(COL_USER_ID),
+            "$COL_USER_USERNAME = ?",
+            arrayOf(username),
+            null, null, null
+        )
+
+        cursor.use {
+            return it.count > 0
+        }
+    }
 }
