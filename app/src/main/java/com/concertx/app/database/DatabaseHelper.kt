@@ -2,9 +2,12 @@ package com.concertx.app.database
 
 import android.content.ContentValues
 import android.content.Context
+import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import com.concertx.app.model.Concert
 import com.concertx.app.model.User
+import com.concertx.app.model.Transaction
 
 class DatabaseHelper(context: Context) :
     SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
@@ -151,6 +154,129 @@ class DatabaseHelper(context: Context) :
 
         cursor.use {
             return it.count > 0
+        }
+    }
+
+    // ===== CONCERTS =====
+
+    private fun concertToValues(concert: Concert): ContentValues {
+        return ContentValues().apply {
+            put(COL_CONCERT_ID, concert.id)
+            put(COL_CONCERT_TITLE, concert.title)
+            put(COL_CONCERT_ARTIST, concert.artist)
+            put(COL_CONCERT_VENUE, concert.venue)
+            put(COL_CONCERT_CITY, concert.city)
+            put(COL_CONCERT_LATITUDE, concert.latitude)
+            put(COL_CONCERT_LONGITUDE, concert.longitude)
+            put(COL_CONCERT_DATE, concert.date)
+            put(COL_CONCERT_PRICE, concert.price)
+            put(COL_CONCERT_IMAGE, concert.image)
+            put(COL_CONCERT_DESCRIPTION, concert.description)
+            put(COL_CONCERT_STOCK, concert.stock)
+        }
+    }
+
+    fun insertConcert(concert: Concert): Long {
+        return writableDatabase.insertWithOnConflict(
+            TABLE_CONCERTS,
+            null,
+            concertToValues(concert),
+            SQLiteDatabase.CONFLICT_IGNORE
+        )
+    }
+
+    fun getAllConcerts(): List<Concert> {
+        val concerts = mutableListOf<Concert>()
+
+        val cursor = readableDatabase.query(
+            TABLE_CONCERTS,
+            null,
+            null, null,
+            null, null,
+            "$COL_CONCERT_DATE ASC"
+        )
+
+        cursor.use {
+            while (it.moveToNext()) {
+                concerts.add(cursorToConcert(it))
+            }
+        }
+        return concerts
+    }
+
+    fun getConcertById(concertId: Int): Concert? {
+        val cursor = readableDatabase.query(
+            TABLE_CONCERTS,
+            null,
+            "$COL_CONCERT_ID = ?",
+            arrayOf(concertId.toString()),
+            null, null, null
+        )
+
+        cursor.use {
+            if (it.moveToFirst()) {
+                return cursorToConcert(it)
+            }
+        }
+        return null
+    }
+
+    private fun cursorToConcert(cursor: Cursor): Concert {
+        return Concert(
+            id = cursor.getInt(cursor.getColumnIndexOrThrow(COL_CONCERT_ID)),
+            title = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONCERT_TITLE)),
+            artist = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONCERT_ARTIST)),
+            venue = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONCERT_VENUE)),
+            city = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONCERT_CITY)),
+            latitude = cursor.getDouble(cursor.getColumnIndexOrThrow(COL_CONCERT_LATITUDE)),
+            longitude = cursor.getDouble(cursor.getColumnIndexOrThrow(COL_CONCERT_LONGITUDE)),
+            date = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONCERT_DATE)),
+            price = cursor.getInt(cursor.getColumnIndexOrThrow(COL_CONCERT_PRICE)),
+            image = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONCERT_IMAGE)) ?: "",
+            description = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONCERT_DESCRIPTION)) ?: "",
+            stock = cursor.getInt(cursor.getColumnIndexOrThrow(COL_CONCERT_STOCK))
+        )
+    }
+
+    // ===== TRANSACTIONS =====
+
+    private fun transactionToValues(transaction: Transaction): ContentValues {
+        return ContentValues().apply {
+            put(COL_TRANSACTION_USER_ID, transaction.userId)
+            put(COL_TRANSACTION_CONCERT_ID, transaction.concertId)
+            put(COL_TRANSACTION_QUANTITY, transaction.quantity)
+        }
+    }
+
+    fun purchaseTicket(transaction: Transaction): Boolean {
+        val db = writableDatabase
+        db.beginTransaction()
+        try {
+            // 1. Kurangi stok, TAPI cuma kalau stoknya masih cukup
+            val updatedRows = db.compileStatement(
+                """
+                UPDATE $TABLE_CONCERTS
+                SET $COL_CONCERT_STOCK = $COL_CONCERT_STOCK - ?
+                WHERE $COL_CONCERT_ID = ? AND $COL_CONCERT_STOCK >= ?
+                """.trimIndent()
+            ).use { statement ->
+                statement.bindLong(1, transaction.quantity.toLong())
+                statement.bindLong(2, transaction.concertId.toLong())
+                statement.bindLong(3, transaction.quantity.toLong())
+                statement.executeUpdateDelete()
+            }
+
+            if (updatedRows != 1) return false
+
+            // 2. Catat transaksinya
+            val newId = db.insert(TABLE_TRANSACTIONS, null, transactionToValues(transaction))
+            if (newId == -1L) return false
+
+            // 3. Dua-duanya sukses → simpan permanen
+            db.setTransactionSuccessful()
+            return true
+        } finally {
+            db.endTransaction()
         }
     }
 }
