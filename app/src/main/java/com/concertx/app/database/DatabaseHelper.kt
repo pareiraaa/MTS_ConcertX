@@ -158,6 +158,27 @@ class DatabaseHelper(context: Context) :
         }
     }
 
+    fun getUserById(userId: Int): User? {
+        readableDatabase.query(
+            TABLE_USERS,
+            null,
+            "$COL_USER_ID = ?",
+            arrayOf(userId.toString()),
+            null, null, null
+        ).use { cursor ->
+            if (cursor.moveToFirst()) {
+                return User(
+                    id = cursor.getInt(cursor.getColumnIndexOrThrow(COL_USER_ID)),
+                    email = cursor.getString(cursor.getColumnIndexOrThrow(COL_USER_EMAIL)),
+                    username = cursor.getString(cursor.getColumnIndexOrThrow(COL_USER_USERNAME)),
+                    phoneNumber = cursor.getString(cursor.getColumnIndexOrThrow(COL_USER_PHONE)),
+                    password = cursor.getString(cursor.getColumnIndexOrThrow(COL_USER_PASSWORD))
+                )
+            }
+        }
+        return null
+    }
+
     // ===== CONCERTS =====
 
     private fun concertToValues(concert: Concert): ContentValues {
@@ -309,10 +330,11 @@ class DatabaseHelper(context: Context) :
         return transactions
     }
 
-    private fun findTransaction(db: SQLiteDatabase, transactionId: Int): Transaction? {
+    private fun findTransaction(db: SQLiteDatabase, transactionId: Int, userId: Int): Transaction? {
         db.query(
             TABLE_TRANSACTIONS, null,
-            "$COL_TRANSACTION_ID = ?", arrayOf(transactionId.toString()),
+            "$COL_TRANSACTION_ID = ? AND $COL_TRANSACTION_USER_ID = ?",
+            arrayOf(transactionId.toString(), userId.toString()),
             null, null, null
         ).use { cursor ->
             if (cursor.moveToFirst()) {
@@ -350,18 +372,16 @@ class DatabaseHelper(context: Context) :
         )
     }
 
-    fun updateTransactionQuantity(transactionId: Int, newQuantity: Int): Boolean {
+    fun updateTransactionQuantity(transactionId: Int, userId: Int, newQuantity: Int): Boolean {
         val db = writableDatabase
         db.beginTransaction()
         try {
-            val oldTransaction = findTransaction(db, transactionId) ?: return false
+            val oldTransaction = findTransaction(db, transactionId, userId) ?: return false
             val difference = newQuantity - oldTransaction.quantity
 
             if (difference > 0) {
-                // Nambah tiket → stok harus cukup
                 if (!decreaseStock(db, oldTransaction.concertId, difference)) return false
             } else if (difference < 0) {
-                // Ngurangin tiket → stok dikembalikan
                 increaseStock(db, oldTransaction.concertId, -difference)
             }
 
@@ -370,7 +390,8 @@ class DatabaseHelper(context: Context) :
             }
             val updatedRows = db.update(
                 TABLE_TRANSACTIONS, values,
-                "$COL_TRANSACTION_ID = ?", arrayOf(transactionId.toString())
+                "$COL_TRANSACTION_ID = ? AND $COL_TRANSACTION_USER_ID = ?",
+                arrayOf(transactionId.toString(), userId.toString())
             )
             if (updatedRows != 1) return false
 
@@ -381,17 +402,18 @@ class DatabaseHelper(context: Context) :
         }
     }
 
-    fun deleteTransaction(transactionId: Int): Boolean {
+    fun deleteTransaction(transactionId: Int, userId: Int): Boolean {
         val db = writableDatabase
         db.beginTransaction()
         try {
-            val transaction = findTransaction(db, transactionId) ?: return false
+            val transaction = findTransaction(db, transactionId, userId) ?: return false
 
             increaseStock(db, transaction.concertId, transaction.quantity)
 
             val deletedRows = db.delete(
                 TABLE_TRANSACTIONS,
-                "$COL_TRANSACTION_ID = ?", arrayOf(transactionId.toString())
+                "$COL_TRANSACTION_ID = ? AND $COL_TRANSACTION_USER_ID = ?",
+                arrayOf(transactionId.toString(), userId.toString())
             )
             if (deletedRows != 1) return false
 

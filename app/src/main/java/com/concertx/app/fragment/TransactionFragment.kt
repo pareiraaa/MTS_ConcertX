@@ -59,7 +59,11 @@ class TransactionFragment : Fragment(R.layout.fragment_transaction) {
     }
 
     private fun updateTransaction(item: TransactionDetail, newQuantity: Int): String? {
-        val isSuccess = dbHelper.updateTransactionQuantity(item.transactionId, newQuantity)
+        val isSuccess = dbHelper.updateTransactionQuantity(
+            item.transactionId,
+            sessionManager.getUserId(),
+            newQuantity
+        )
         if (!isSuccess) {
             return "Not enough stock available"
         }
@@ -85,7 +89,10 @@ class TransactionFragment : Fragment(R.layout.fragment_transaction) {
     }
 
     private fun deleteTransaction(item: TransactionDetail) {
-        val isSuccess = dbHelper.deleteTransaction(item.transactionId)
+        val isSuccess = dbHelper.deleteTransaction(
+            item.transactionId,
+            sessionManager.getUserId()
+        )
         if (isSuccess) {
             showToast("Order #${item.transactionId} deleted")
         } else {
