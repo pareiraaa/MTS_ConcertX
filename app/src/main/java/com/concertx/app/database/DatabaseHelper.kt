@@ -260,6 +260,25 @@ class DatabaseHelper(context: Context) :
         )
     }
 
+    fun searchConcerts(keyword: String): List<Concert> {
+        val concerts = mutableListOf<Concert>()
+        val pattern = "%$keyword%"
+
+        readableDatabase.query(
+            TABLE_CONCERTS,
+            null,
+            "$COL_CONCERT_TITLE LIKE ? OR $COL_CONCERT_ARTIST LIKE ? OR $COL_CONCERT_CITY LIKE ?",
+            arrayOf(pattern, pattern, pattern),
+            null, null,
+            "$COL_CONCERT_DATE ASC"
+        ).use { cursor ->
+            while (cursor.moveToNext()) {
+                concerts.add(cursorToConcert(cursor))
+            }
+        }
+        return concerts
+    }
+
     // ===== TRANSACTIONS =====
 
     private fun transactionToValues(transaction: Transaction): ContentValues {
