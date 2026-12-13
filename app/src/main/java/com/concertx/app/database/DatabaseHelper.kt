@@ -8,6 +8,7 @@ import android.database.sqlite.SQLiteOpenHelper
 import com.concertx.app.model.Concert
 import com.concertx.app.model.User
 import com.concertx.app.model.Transaction
+import com.concertx.app.model.TransactionDetail
 
 class DatabaseHelper(context: Context) :
     SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
@@ -252,7 +253,6 @@ class DatabaseHelper(context: Context) :
         val db = writableDatabase
         db.beginTransaction()
         try {
-            // 1. Kurangi stok, TAPI cuma kalau stoknya masih cukup
             val updatedRows = db.compileStatement(
                 """
                 UPDATE $TABLE_CONCERTS
@@ -268,11 +268,133 @@ class DatabaseHelper(context: Context) :
 
             if (updatedRows != 1) return false
 
-            // 2. Catat transaksinya
             val newId = db.insert(TABLE_TRANSACTIONS, null, transactionToValues(transaction))
             if (newId == -1L) return false
 
-            // 3. Dua-duanya sukses → simpan permanen
+            db.setTransactionSuccessful()
+            return true
+        } finally {
+            db.endTransaction()
+        }
+    }
+
+    fun getTransactionsByUser(userId: Int): List<TransactionDetail> {
+        val transactions = mutableListOf<TransactionDetail>()
+
+        val query = """
+            SELECT t.$COL_TRANSACTION_ID, t.$COL_TRANSACTION_CONCERT_ID, t.$COL_TRANSACTION_QUANTITY,
+                   c.$COL_CONCERT_TITLE, c.$COL_CONCERT_VENUE, c.$COL_CONCERT_DATE, c.$COL_CONCERT_IMAGE
+            FROM $TABLE_TRANSACTIONS t
+            INNER JOIN $TABLE_CONCERTS c
+                ON t.$COL_TRANSACTION_CONCERT_ID = c.$COL_CONCERT_ID
+            WHERE t.$COL_TRANSACTION_USER_ID = ?
+            ORDER BY t.$COL_TRANSACTION_ID DESC
+        """.trimIndent()
+
+        readableDatabase.rawQuery(query, arrayOf(userId.toString())).use { cursor ->
+            while (cursor.moveToNext()) {
+                transactions.add(
+                    TransactionDetail(
+                        transactionId = cursor.getInt(cursor.getColumnIndexOrThrow(COL_TRANSACTION_ID)),
+                        concertId = cursor.getInt(cursor.getColumnIndexOrThrow(COL_TRANSACTION_CONCERT_ID)),
+                        quantity = cursor.getInt(cursor.getColumnIndexOrThrow(COL_TRANSACTION_QUANTITY)),
+                        title = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONCERT_TITLE)),
+                        venue = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONCERT_VENUE)),
+                        date = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONCERT_DATE)),
+                        image = cursor.getString(cursor.getColumnIndexOrThrow(COL_CONCERT_IMAGE)) ?: ""
+                    )
+                )
+            }
+        }
+        return transactions
+    }
+
+    private fun findTransaction(db: SQLiteDatabase, transactionId: Int): Transaction? {
+        db.query(
+            TABLE_TRANSACTIONS, null,
+            "$COL_TRANSACTION_ID = ?", arrayOf(transactionId.toString()),
+            null, null, null
+        ).use { cursor ->
+            if (cursor.moveToFirst()) {
+                return Transaction(
+                    id = cursor.getInt(cursor.getColumnIndexOrThrow(COL_TRANSACTION_ID)),
+                    userId = cursor.getInt(cursor.getColumnIndexOrThrow(COL_TRANSACTION_USER_ID)),
+                    concertId = cursor.getInt(cursor.getColumnIndexOrThrow(COL_TRANSACTION_CONCERT_ID)),
+                    quantity = cursor.getInt(cursor.getColumnIndexOrThrow(COL_TRANSACTION_QUANTITY))
+                )
+            }
+        }
+        return null
+    }
+
+    private fun decreaseStock(db: SQLiteDatabase, concertId: Int, amount: Int): Boolean {
+        val updatedRows = db.compileStatement(
+            """
+            UPDATE $TABLE_CONCERTS
+            SET $COL_CONCERT_STOCK = $COL_CONCERT_STOCK - ?
+            WHERE $COL_CONCERT_ID = ? AND $COL_CONCERT_STOCK >= ?
+            """.trimIndent()
+        ).use { statement ->
+            statement.bindLong(1, amount.toLong())
+            statement.bindLong(2, concertId.toLong())
+            statement.bindLong(3, amount.toLong())
+            statement.executeUpdateDelete()
+        }
+        return updatedRows == 1
+    }
+
+    private fun increaseStock(db: SQLiteDatabase, concertId: Int, amount: Int) {
+        db.execSQL(
+            "UPDATE $TABLE_CONCERTS SET $COL_CONCERT_STOCK = $COL_CONCERT_STOCK + ? WHERE $COL_CONCERT_ID = ?",
+            arrayOf<Any>(amount, concertId)
+        )
+    }
+
+    fun updateTransactionQuantity(transactionId: Int, newQuantity: Int): Boolean {
+        val db = writableDatabase
+        db.beginTransaction()
+        try {
+            val oldTransaction = findTransaction(db, transactionId) ?: return false
+            val difference = newQuantity - oldTransaction.quantity
+
+            if (difference > 0) {
+                // Nambah tiket → stok harus cukup
+                if (!decreaseStock(db, oldTransaction.concertId, difference)) return false
+            } else if (difference < 0) {
+                // Ngurangin tiket → stok dikembalikan
+                increaseStock(db, oldTransaction.concertId, -difference)
+            }
+
+            val values = ContentValues().apply {
+                put(COL_TRANSACTION_QUANTITY, newQuantity)
+            }
+            val updatedRows = db.update(
+                TABLE_TRANSACTIONS, values,
+                "$COL_TRANSACTION_ID = ?", arrayOf(transactionId.toString())
+            )
+            if (updatedRows != 1) return false
+
+            db.setTransactionSuccessful()
+            return true
+        } finally {
+            db.endTransaction()
+        }
+    }
+
+    fun deleteTransaction(transactionId: Int): Boolean {
+        val db = writableDatabase
+        db.beginTransaction()
+        try {
+            val transaction = findTransaction(db, transactionId) ?: return false
+
+            increaseStock(db, transaction.concertId, transaction.quantity)
+
+            val deletedRows = db.delete(
+                TABLE_TRANSACTIONS,
+                "$COL_TRANSACTION_ID = ?", arrayOf(transactionId.toString())
+            )
+            if (deletedRows != 1) return false
+
             db.setTransactionSuccessful()
             return true
         } finally {

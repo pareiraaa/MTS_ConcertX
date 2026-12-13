@@ -45,31 +45,26 @@ class RegisterActivity : AppCompatActivity() {
         val email = emailET.text.toString().trim()
         val phone = phoneET.text.toString().trim()
 
-        // a. Semua field wajib diisi
         if (username.isEmpty() || password.isEmpty() || email.isEmpty() || phone.isEmpty()) {
             showToast("All fields must be filled!")
             return
         }
 
-        // b. Username harus unik
         if (dbHelper.isUsernameExists(username)) {
             showToast("Username is already taken!")
             return
         }
 
-        // c. Password minimal 5 karakter
         if (password.length < 5) {
             showToast("Password must be at least 5 characters!")
             return
         }
 
-        // d. Format email valid
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             showToast("Invalid email format!")
             return
         }
 
-        // e. Phone cuma angka, panjang 10–13
         if (!phone.all { it.isDigit() }) {
             showToast("Phone number must contain only digits!")
             return
@@ -79,7 +74,6 @@ class RegisterActivity : AppCompatActivity() {
             return
         }
 
-        // Semua lolos → simpan
         val newUser = User(
             email = email,
             username = username,

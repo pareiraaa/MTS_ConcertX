@@ -16,7 +16,7 @@ object OtpHelper {
     }
 
     fun sendOtpSms(context: Context, phoneNumber: String, otp: String): Boolean {
-        // Buat tes di logcat karena otp sms gabisa masuk
+        // Logcat
         Log.d("ConcertX_OTP", "OTP for $phoneNumber: $otp")
 
         return try {

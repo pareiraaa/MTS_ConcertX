@@ -50,7 +50,6 @@ class OtpActivity : AppCompatActivity() {
     private var expiryTimer: CountDownTimer? = null
     private var cooldownTimer: CountDownTimer? = null
 
-    // bagian 3–10 di dalam sini
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_otp)

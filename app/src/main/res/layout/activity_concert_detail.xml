@@ -9,7 +9,6 @@
     android:background="#F2F2F7"
     tools:context=".activity.ConcertDetailActivity">
 
-    <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
@@ -39,7 +38,6 @@
             android:textColor="#1C1C1E" />
     </LinearLayout>
 
-    <!-- Konten yang bisa di-scroll -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -51,7 +49,6 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Poster -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -67,7 +64,6 @@
                     android:contentDescription="Concert poster" />
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Info utama -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -129,7 +125,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Deskripsi -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -162,7 +157,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Lokasi (peta nyusul di nomor 5) -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -198,7 +192,6 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Form beli (nempel di bawah) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
