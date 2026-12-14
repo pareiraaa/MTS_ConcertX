@@ -2,4 +2,43 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- ConcertX brand, dark stage theme: near-black + ticket gold -->
+    <color name="bg">#FF0E0E10</color>
+    <color name="surface">#FF1A1A1D</color>
+    <color name="surface_high">#FF26262A</color>
+    <color name="nav_bar">#FF0A0A0B</color>
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#FFB5B3AE</color>
+    <color name="text_tertiary">#FF7D7B77</color>
+    <color name="divider">#FF2E2E33</color>
+    <color name="hero_text_muted">#B3FFFFFF</color>
+    <color name="tile_chip">#33FFFFFF</color>
+    <color name="accent">#FFF2B33D</color>
+    <color name="on_accent">#FF141414</color>
+    <color name="accent_soft">#FF3A2E14</color>
+    <color name="accent_glow">#FF4A3612</color>
+    <color name="danger">#FFF05252</color>
+    <color name="success">#FF4CC26A</color>
+    <color name="poster_placeholder">#FF2A2A2E</color>
+
+    <!-- Per-concert palettes: tile = deep colour for cards and gradients,
+         accent = bright colour for price / Buy button on dark backgrounds -->
+    <!-- LANY "soft": monochrome film grain -->
+    <color name="lany_tile">#FF48484C</color>
+    <color name="lany_accent">#FFF2F2F2</color>
+    <color name="lany_secondary">#FFC8C8C8</color>
+
+    <!-- NIKI: bougainvillea + foliage -->
+    <color name="niki_tile">#FF8E1F4C</color>
+    <color name="niki_accent">#FFFF5C9A</color>
+    <color name="niki_secondary">#FF7CC473</color>
+
+    <!-- Tulus "Manusia": Klein blue -->
+    <color name="tulus_tile">#FF1A2FA8</color>
+    <color name="tulus_accent">#FF6F86FF</color>
+    <color name="tulus_secondary">#FFA9B6FF</color>
+
+    <!-- Fallback for concerts without a known poster -->
+    <color name="default_tile">#FF3A3A3F</color>
 </resources>

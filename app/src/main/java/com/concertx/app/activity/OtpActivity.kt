@@ -22,10 +22,11 @@ class OtpActivity : AppCompatActivity() {
         const val EXTRA_OTP = "extra_otp"
         const val EXTRA_SENT_AT = "extra_sent_at"
 
-        private val COLOR_GRAY = Color.parseColor("#6C6C70")
-        private val COLOR_DISABLED = Color.parseColor("#AEAEB2")
-        private val COLOR_DARK = Color.parseColor("#1C1C1E")
-        private val COLOR_RED = Color.parseColor("#FF3B30")
+        // Sama dengan res/values/colors.xml (text_secondary, text_tertiary, accent, danger)
+        private val COLOR_GRAY = Color.parseColor("#B5B3AE")
+        private val COLOR_DISABLED = Color.parseColor("#7D7B77")
+        private val COLOR_DARK = Color.parseColor("#F2B33D")
+        private val COLOR_RED = Color.parseColor("#F05252")
     }
 
     // Komponen

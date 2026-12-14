@@ -6,7 +6,24 @@ import com.concertx.app.R
 import java.text.SimpleDateFormat
 import java.util.Locale
 
+// Warna yang diambil dari poster masing-masing konser (resource ID warna):
+// tile = warna gelap untuk kartu & gradasi, accent = warna terang untuk harga & tombol Buy
+data class PosterColors(
+    val tile: Int,
+    val accent: Int,
+    val secondary: Int
+)
+
 object ConcertHelper {
+
+    fun getPosterColors(imageName: String): PosterColors {
+        return when (imageName) {
+            "lany" -> PosterColors(R.color.lany_tile, R.color.lany_accent, R.color.lany_secondary)
+            "niki" -> PosterColors(R.color.niki_tile, R.color.niki_accent, R.color.niki_secondary)
+            "tulus" -> PosterColors(R.color.tulus_tile, R.color.tulus_accent, R.color.tulus_secondary)
+            else -> PosterColors(R.color.default_tile, R.color.accent, R.color.success)
+        }
+    }
 
     @SuppressLint("DiscouragedApi")
     fun getPosterResId(context: Context, imageName: String): Int {

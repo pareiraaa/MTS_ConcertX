@@ -1,11 +1,16 @@
 package com.concertx.app.activity
 
+import android.content.res.ColorStateList
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -48,7 +53,10 @@ class ConcertDetailActivity : AppCompatActivity(), OnMapReadyCallback {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+        )
         setContentView(R.layout.activity_concert_detail)
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -108,6 +116,35 @@ class ConcertDetailActivity : AppCompatActivity(), OnMapReadyCallback {
         } else {
             "Sold out"
         }
+
+        applyPosterColors()
+    }
+
+    private fun applyPosterColors() {
+        val colors = ConcertHelper.getPosterColors(concert.image)
+        val accent = getColor(colors.accent)
+        val bg = getColor(R.color.bg)
+
+        // Latar: gradasi dari warna poster di atas ke warna gelap di bawah
+        findViewById<View>(R.id.main).background = GradientDrawable(
+            GradientDrawable.Orientation.TOP_BOTTOM,
+            intArrayOf(getColor(colors.tile), bg, bg)
+        )
+        priceTV.setTextColor(accent)
+        stockTV.setTextColor(getColor(if (concert.stock > 0) colors.secondary else R.color.danger))
+
+        // Tombol Buy: warna poster saat aktif, abu-abu saat disabled
+        val disabledState = intArrayOf(-android.R.attr.state_enabled)
+        buyBTN.backgroundTintList = ColorStateList(
+            arrayOf(disabledState, intArrayOf()),
+            intArrayOf(getColor(R.color.surface_high), accent)
+        )
+        buyBTN.setTextColor(
+            ColorStateList(
+                arrayOf(disabledState, intArrayOf()),
+                intArrayOf(getColor(R.color.text_tertiary), getColor(R.color.on_accent))
+            )
+        )
     }
 
     private fun updateBuyButtonState() {

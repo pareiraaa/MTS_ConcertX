@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F2F2F7"
+    android:background="@drawable/bg_home_glow"
     tools:context=".activity.HomeActivity">
 
     <FrameLayout
@@ -17,9 +17,9 @@
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNav"
+        style="@style/Widget.ConcertX.BottomNav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#FFFFFF"
         app:menu="@menu/bottom_nav_menu" />
 
 </LinearLayout>

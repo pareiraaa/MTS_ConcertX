@@ -1,113 +1,128 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp"
-    android:background="#F2F2F7"
+    android:background="@color/bg"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
     tools:context=".activity.OtpActivity">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="ConcertX"
-        android:textSize="32sp"
-        android:textStyle="bold"
-        android:textColor="#1C1C1E" />
-
-    <TextView
-        android:id="@+id/phoneInfoTV"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Enter the code sent to your phone"
-        android:textColor="#6C6C70"
-        android:gravity="center"
-        android:layout_marginBottom="24dp" />
-
-    <com.google.android.material.card.MaterialCardView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="4dp"
-        app:cardBackgroundColor="#FFFFFF"
-        app:strokeWidth="0dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="20dp">
-
-            <TextView
-                android:id="@+id/expiryTV"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="Code expires in 03:00"
-                android:textColor="#6C6C70"
-                android:layout_marginBottom="12dp" />
-
-            <EditText
-                android:id="@+id/otpET"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_otp_input"
-                android:padding="14dp"
-                android:hint="6-digit code"
-                android:inputType="number"
-                android:maxLength="6"
-                android:gravity="center"
-                android:textSize="24sp"
-                android:letterSpacing="0.3"
-                android:layout_marginBottom="20dp" />
-
-            <Button
-                android:id="@+id/verifyBTN"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Verify" />
-
-        </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
-
-    <TextView
-        android:id="@+id/resendTV"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:padding="8dp"
-        android:text="Resend Code (30s)"
-        android:textColor="#AEAEB2"
-        android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/resendInfoTV"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="3 resends left"
-        android:textColor="#6C6C70"
-        android:textSize="12sp" />
-
-    <TextView
-        android:id="@+id/warningTV"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:orientation="vertical"
         android:gravity="center"
-        android:text="Maximum resend attempts reached."
-        android:textColor="#FF3B30"
-        android:visibility="gone" />
+        android:padding="24dp">
 
-    <Button
-        android:id="@+id/backToLoginBTN"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Back to Login"
-        android:visibility="gone" />
+        <include layout="@layout/view_brand_mark" />
 
-</LinearLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="ConcertX"
+            android:textAppearance="@style/TextAppearance.ConcertX.Wordmark" />
+
+        <TextView
+            android:id="@+id/phoneInfoTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="32dp"
+            android:gravity="center"
+            android:text="Enter the code sent to your phone"
+            android:textColor="@color/text_secondary" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:text="Verification"
+                    android:textAppearance="@style/TextAppearance.ConcertX.PageTitle" />
+
+                <TextView
+                    android:id="@+id/expiryTV"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="20dp"
+                    android:gravity="center"
+                    android:text="Code expires in 03:00"
+                    android:textColor="@color/text_secondary" />
+
+                <EditText
+                    android:id="@+id/otpET"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="24dp"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="16dp"
+                    android:gravity="center"
+                    android:hint="••••••"
+                    android:inputType="number"
+                    android:letterSpacing="0.5"
+                    android:maxLength="6"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/verifyBTN"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Verify" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/resendTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="?attr/selectableItemBackground"
+            android:padding="12dp"
+            android:text="Resend Code (30s)"
+            android:textColor="@color/text_tertiary"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/resendInfoTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="3 resends left"
+            android:textAppearance="@style/TextAppearance.ConcertX.Overline" />
+
+        <TextView
+            android:id="@+id/warningTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="Maximum resend attempts reached."
+            android:textColor="@color/danger"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/backToLoginBTN"
+            style="@style/Widget.ConcertX.Button.Outline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Back to Login"
+            android:textAllCaps="false"
+            android:visibility="gone" />
+
+    </LinearLayout>
+</ScrollView>
