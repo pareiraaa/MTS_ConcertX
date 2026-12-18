@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.concertx.app.R
 import com.concertx.app.model.Concert
 import com.concertx.app.utils.ConcertHelper
+import com.google.android.material.card.MaterialCardView
 
 class ConcertAdapter(
     private var concerts: List<Concert>,
@@ -38,6 +39,10 @@ class ConcertAdapter(
         holder.venueTV.text = concert.venue
         holder.cityTV.text = concert.city
         holder.dateTV.text = ConcertHelper.formatDate(concert.date)
+
+        // Warna kartu mengikuti poster konser
+        val tileColor = context.getColor(ConcertHelper.getPosterColors(concert.image).tile)
+        (holder.itemView as MaterialCardView).setCardBackgroundColor(tileColor)
 
         holder.itemView.setOnClickListener { onItemClick(concert) }
     }

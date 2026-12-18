@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F2F2F7"
+    android:background="@drawable/bg_home_glow"
     tools:context=".activity.SearchActivity">
 
     <LinearLayout
@@ -14,8 +14,9 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingHorizontal="8dp"
-        android:paddingVertical="8dp">
+        android:paddingStart="8dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="12dp">
 
         <ImageView
             android:id="@+id/backIV"
@@ -23,29 +24,34 @@
             android:layout_height="44dp"
             android:padding="10dp"
             android:src="@drawable/ic_back"
-            app:tint="#1C1C1E"
+            app:tint="@color/text_primary"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:focusable="true"
             android:contentDescription="Back" />
 
-        <EditText
-            android:id="@+id/searchET"
-            android:layout_width="0dp"
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:layout_marginStart="4dp"
-            android:layout_marginEnd="8dp"
-            android:background="@drawable/bg_otp_input"
-            android:padding="12dp"
-            android:drawableStart="@drawable/ic_search"
-            android:drawablePadding="8dp"
-            android:drawableTint="#8E8E93"
-            android:hint="Search by title, artist, or city"
-            android:inputType="text"
-            android:imeOptions="actionSearch"
-            android:maxLines="1" />
+            android:text="Search"
+            android:textAppearance="@style/TextAppearance.ConcertX.Display" />
     </LinearLayout>
+
+    <EditText
+        android:id="@+id/searchET"
+        style="@style/Widget.ConcertX.Input.Search"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="12dp"
+        android:drawableStart="@drawable/ic_search"
+        android:hint="What do you want to see live?"
+        android:imeOptions="actionSearch"
+        android:inputType="text"
+        android:maxLines="1"
+        android:textStyle="bold" />
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -56,7 +62,7 @@
             android:id="@+id/resultRV"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:paddingBottom="8dp"
+            android:paddingBottom="12dp"
             android:clipToPadding="false" />
 
         <TextView
@@ -64,8 +70,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
+            android:drawableTop="@drawable/ic_search"
+            android:drawablePadding="12dp"
+            android:drawableTint="@color/text_tertiary"
+            android:gravity="center"
             android:text="No concerts found"
-            android:textColor="#6C6C70"
+            android:textColor="@color/text_secondary"
+            android:textSize="16sp"
+            android:textStyle="bold"
             android:visibility="gone" />
     </FrameLayout>
 

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ConcertDetailActivity paints the background as a gradient from the poster's colour
+     and tints the price / Buy button with the poster's accent -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -6,7 +8,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F2F2F7"
+    android:background="@color/bg"
     tools:context=".activity.ConcertDetailActivity">
 
     <LinearLayout
@@ -22,7 +24,7 @@
             android:layout_height="44dp"
             android:padding="10dp"
             android:src="@drawable/ic_back"
-            app:tint="#1C1C1E"
+            app:tint="@color/white"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:focusable="true"
@@ -31,11 +33,11 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="4dp"
             android:text="Concert Detail"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#1C1C1E" />
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <ScrollView
@@ -47,31 +49,69 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingHorizontal="20dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="20dp">
 
+            <!-- Poster as "album art" -->
             <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="0dp"
-                app:strokeWidth="0dp">
+                style="@style/Widget.ConcertX.PosterFrame"
+                android:layout_width="240dp"
+                android:layout_height="310dp"
+                android:layout_gravity="center_horizontal"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="18dp">
 
                 <ImageView
                     android:id="@+id/posterIV"
                     android:layout_width="match_parent"
-                    android:layout_height="320dp"
+                    android:layout_height="match_parent"
                     android:scaleType="centerCrop"
                     android:contentDescription="Concert poster" />
             </com.google.android.material.card.MaterialCardView>
 
+            <TextView
+                android:id="@+id/cityTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_city_tag"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="3dp"
+                android:letterSpacing="0.1"
+                android:textAllCaps="true"
+                android:textColor="@color/white"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/titleTV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textAppearance="@style/TextAppearance.ConcertX.Display" />
+
+            <TextView
+                android:id="@+id/venueTV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/hero_text_muted"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/dateTV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:cardBackgroundColor="#FFFFFF"
-                app:strokeWidth="0dp">
+                android:layout_marginTop="20dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -80,59 +120,33 @@
                     android:padding="16dp">
 
                     <TextView
-                        android:id="@+id/titleTV"
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textSize="22sp"
-                        android:textStyle="bold"
-                        android:textColor="#1C1C1E" />
-
-                    <TextView
-                        android:id="@+id/venueTV"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:textColor="#3A3A3C" />
-
-                    <TextView
-                        android:id="@+id/cityTV"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textColor="#6C6C70" />
-
-                    <TextView
-                        android:id="@+id/dateTV"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:textColor="#6C6C70"
-                        android:textStyle="bold" />
+                        android:text="Price per ticket"
+                        android:textAppearance="@style/TextAppearance.ConcertX.Overline" />
 
                     <TextView
                         android:id="@+id/priceTV"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:textSize="20sp"
-                        android:textStyle="bold"
-                        android:textColor="#1C1C1E" />
+                        android:textColor="@color/accent"
+                        android:textSize="26sp"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/stockTV"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="#6C6C70" />
+                        android:layout_marginTop="2dp"
+                        android:textColor="@color/success"
+                        android:textStyle="bold" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:cardBackgroundColor="#FFFFFF"
-                app:strokeWidth="0dp">
+                android:layout_marginTop="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -144,27 +158,22 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="About"
-                        android:textStyle="bold"
-                        android:textColor="#1C1C1E" />
+                        android:textAppearance="@style/TextAppearance.ConcertX.Section" />
 
                     <TextView
                         android:id="@+id/descriptionTV"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:textColor="#3A3A3C"
-                        android:lineSpacingExtra="2dp" />
+                        android:lineSpacingExtra="3dp"
+                        android:textColor="@color/text_secondary" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
-                app:cardBackgroundColor="#FFFFFF"
-                app:strokeWidth="0dp">
+                android:layout_marginTop="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -176,15 +185,21 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Location"
-                        android:textStyle="bold"
-                        android:textColor="#1C1C1E" />
+                        android:textAppearance="@style/TextAppearance.ConcertX.Section" />
 
-                    <androidx.fragment.app.FragmentContainerView
-                        android:id="@+id/mapFragment"
-                        android:name="com.google.android.gms.maps.SupportMapFragment"
+                    <com.google.android.material.card.MaterialCardView
+                        style="@style/Widget.ConcertX.PosterFrame"
                         android:layout_width="match_parent"
                         android:layout_height="220dp"
-                        android:layout_marginTop="8dp" />
+                        android:layout_marginTop="10dp"
+                        app:cardCornerRadius="12dp">
+
+                        <androidx.fragment.app.FragmentContainerView
+                            android:id="@+id/mapFragment"
+                            android:name="com.google.android.gms.maps.SupportMapFragment"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+                    </com.google.android.material.card.MaterialCardView>
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -192,34 +207,47 @@
         </LinearLayout>
     </ScrollView>
 
+    <!-- Booking bar -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:background="#FFFFFF"
-        android:elevation="8dp"
-        android:padding="16dp">
+        android:background="@drawable/bg_bottom_bar"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
 
-        <EditText
-            android:id="@+id/quantityET"
-            android:layout_width="100dp"
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_otp_input"
-            android:padding="12dp"
-            android:hint="Qty"
-            android:inputType="number"
-            android:maxLength="4"
-            android:gravity="center" />
+            android:layout_marginBottom="8dp"
+            android:text="Book your tickets"
+            android:textAppearance="@style/TextAppearance.ConcertX.Overline" />
 
-        <Button
-            android:id="@+id/buyBTN"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="12dp"
-            android:enabled="false"
-            android:text="Buy Ticket" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <EditText
+                android:id="@+id/quantityET"
+                android:layout_width="96dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:hint="Qty"
+                android:inputType="number"
+                android:maxLength="4" />
+
+            <Button
+                android:id="@+id/buyBTN"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:enabled="false"
+                android:text="Buy Ticket" />
+        </LinearLayout>
     </LinearLayout>
 
 </LinearLayout>

@@ -28,6 +28,7 @@ class TransactionAdapter(
         val newQuantityET: EditText = itemView.findViewById(R.id.newQuantityET)
         val updateBTN: Button = itemView.findViewById(R.id.updateBTN)
         val deleteBTN: Button = itemView.findViewById(R.id.deleteBTN)
+        val ticketTop: View = itemView.findViewById(R.id.ticketTop)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TransactionViewHolder {
@@ -46,6 +47,11 @@ class TransactionAdapter(
         holder.venueTV.text = item.venue
         holder.dateTV.text = ConcertHelper.formatDate(item.date)
         holder.quantityTV.text = "Quantity: ${item.quantity}"
+
+        // Bagian atas tiket berwarna sesuai poster konser
+        holder.ticketTop.setBackgroundColor(
+            context.getColor(ConcertHelper.getPosterColors(item.image).tile)
+        )
 
         holder.newQuantityET.text.clear()
         holder.newQuantityET.error = null

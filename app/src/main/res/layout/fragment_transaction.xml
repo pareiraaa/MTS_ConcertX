@@ -8,23 +8,29 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingHorizontal="16dp"
-        android:paddingTop="16dp"
-        android:paddingBottom="8dp">
+        android:paddingHorizontal="20dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="12dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:text="Your tickets"
+            android:textAppearance="@style/TextAppearance.ConcertX.Overline"
+            android:textColor="@color/accent" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:text="My Transactions"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            android:textColor="#1C1C1E" />
+            android:textAppearance="@style/TextAppearance.ConcertX.Display" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Manage your concert tickets"
-            android:textColor="#6C6C70" />
+            android:textColor="@color/text_secondary" />
     </LinearLayout>
 
     <FrameLayout
@@ -36,7 +42,8 @@
             android:id="@+id/transactionRV"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:paddingBottom="8dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="12dp"
             android:clipToPadding="false" />
 
         <TextView
@@ -44,10 +51,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
+            android:drawableTop="@drawable/ic_transaction"
+            android:drawablePadding="12dp"
+            android:drawableTint="@color/text_tertiary"
             android:gravity="center"
             android:padding="24dp"
             android:text="You haven't bought any tickets yet.\nFind a concert on the Home tab!"
-            android:textColor="#6C6C70"
+            android:textColor="@color/text_secondary"
             android:visibility="gone" />
     </FrameLayout>
 
